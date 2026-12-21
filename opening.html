@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豫见中原 · 开场</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="css/opening.css">
+</head>
+<body>
+
+<!-- ==================== 开场层（独立页面） ==================== -->
+<section class="opening" id="opening" aria-label="豫见中原 · 展览开场">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="light-sweep" aria-hidden="true"></div>
+
+  <main class="stage">
+    <p class="subtitle">天地之中 · 华夏之源</p>
+
+    <div class="title-wrap">
+      <h1 class="title"><span>豫</span><span>见</span><span>中</span><span>原</span></h1>
+      <span class="seal" aria-hidden="true">豫</span>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="btn-wrap">
+      <button class="btn" id="enterBtn" type="button">开始展览</button>
+    </div>
+  </main>
+
+  <p class="credit">2026 · Web 前端期末作业</p>
+</section>
+
+<script>
+  /* ---------- 开场层逻辑：可独立打开，也可被 index.html 用 iframe 嵌入 ---------- */
+  (function () {
+    'use strict';
+
+    var SEEN_KEY = 'yz-opening-seen-v1';
+    var opening = document.getElementById('opening');
+    var btn = document.getElementById('enterBtn');
+    if (!opening || !btn) return;
+
+    var inFrame = window.self !== window.top;
+    var leaving = false;
+
+    function readSeen() {
+      try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+    }
+    function markSeen() {
+      try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* 隐私模式下忽略 */ }
+    }
+
+    /* 通知父页面：开场结束，可以撤掉 iframe */
+    function notifyParent(type) {
+      if (!inFrame) return;
+      try {
+        window.parent.postMessage({ type: 'yz-opening:' + type }, '*');
+      } catch (e) { /* 忽略跨域异常 */ }
+    }
+
+    /* 被嵌入且本次会话已看过 → 立即通知父页面收起 */
+    if (inFrame && readSeen()) {
+      notifyParent('done');
+      return;
+    }
+
+    function finish() {
+      if (inFrame) {
+        notifyParent('done');
+      } else {
+        // 独立打开：进入首页（首页会读取 sessionStorage 跳过开场）
+        window.location.href = 'index.html';
+      }
+    }
+
+    function enter() {
+      if (leaving) return;
+      leaving = true;
+      markSeen();
+
+      if (inFrame) notifyParent('enter');
+
+      var reduce = window.matchMedia &&
+                   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { finish(); return; }
+
+      opening.classList.add('is-leaving');
+
+      var done = false;
+      function doneFn() {
+        if (done) return;
+        done = true;
+        finish();
+      }
+
+      opening.addEventListener('animationend', function (e) {
+        if (e.target === opening && e.animationName === 'layerExit') doneFn();
+      });
+      setTimeout(doneFn, 1200);
+    }
+
+    btn.addEventListener('click', enter);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === 'NumpadEnter') {
+        e.preventDefault();
+        enter();
+      }
+    });
+
+    window.addEventListener('wheel', function (e) {
+      if (e.deltaY > 0) enter();
+    }, { passive: true });
+  })();
+</script>
+
+</body>
+</html>
