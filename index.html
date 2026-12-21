@@ -5,54 +5,476 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>豫见中原 · 河南传统文化</title>
     <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
-    <link rel="stylesheet" href="css/index.css">
+        <link rel="stylesheet" href="css/index.css">
+    <style>
+        /* 开场层遮罩：真正的开场内容在 opening.html，本页只负责嵌入与收起 */
+        .opening-frame {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #14262A;
+            z-index: 200;
+            transition: opacity 0.3s ease;
+        }
+        html.is-leaving .opening-frame {
+            opacity: 0;
+        }
+        html.is-seen .opening-frame {
+            display: none;
+        }
+    </style>
 </head>
 <body id="top">
-<section class="opening" id="opening" aria-label="豫见中原 · 展览开场">
-  <div class="glow" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div><div class="light-sweep" aria-hidden="true"></div>
-  <main class="stage"><p class="subtitle">天地之中 · 华夏之源</p>
-    <div class="title-wrap"><h1 class="title"><span>豫</span><span>见</span><span>中</span><span>原</span></h1><span class="seal" aria-hidden="true">豫</span></div>
-    <div class="divider" aria-hidden="true"></div><div class="btn-wrap"><button class="btn" id="enterBtn" type="button">开始展览</button></div>
-  </main><p class="credit">2026 · Web 前端期末作业</p>
-</section>
-<header class="site-header"><div class="container nav-wrap"><a href="#top" class="logo"><span>豫</span> 豫见中原</a><nav class="main-nav"><ul><li><a href="#top" class="active">首页</a></li><li><a href="daolan.html">中原文化导览</a></li><li><a href="meishi.html">中原美食</a></li><li><a href="gonglue.html">中原旅游攻略</a></li></ul></nav></div></header>
-<section class="hero" id="heroCarousel">
-  <div class="hero-slide active"><div class="hero-content"><span class="kicker">天地之中 · 华夏之源</span><h1>豫见中原</h1><p>黄河厚土，孕育千年文明；青铜钧釉，凝练中原气韵。</p></div></div>
-  <div class="hero-slide"><div class="hero-content"><span class="kicker">非遗薪火 · 匠心传承</span><h1>豫剧与少林</h1><p>一台梆子腔唱尽人间悲欢，一套少林拳守住禅武初心。</p></div></div>
-  <div class="hero-slide"><div class="hero-content"><span class="kicker">石窟巍峨 · 甲骨千年</span><h1>古建遗珍</h1><p>龙门造像凝望伊水，殷墟甲骨刻录文明的初声。</p></div></div>
-  <button class="hero-side hero-side--prev" type="button" data-arrow="‹" aria-label="上一张"></button><button class="hero-side hero-side--next" type="button" data-arrow="›" aria-label="下一张"></button><div class="hero-dots" id="heroDots"></div>
-</section>
-<main>
-<section class="section" id="guide"><div class="container"><div class="section-head reveal"><span class="head-kicker">CULTURAL HERITAGE</span><h2>中原文化</h2><p>从戏曲武艺到窑火丹青，从石窟古刹到人间烟火</p></div><div class="card-grid">
-  <div class="video-alone reveal"><video class="photo-video" src="audio/河南宣传片.mp4" controls muted loop preload="metadata" playsinline></video></div>
-  <article class="card reveal"><div class="card-img"><img src="images/河南豫剧.jpg" alt="豫剧 · 梆子声腔" class="photo-yuju"></div><div class="card-body"><h3>豫剧</h3><p>中国第一大地方剧种，以铿锵大气、抑扬有度著称。一曲《花木兰》，唱出中原儿女的家国情怀。</p><span class="card-tag">国家级非遗</span></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/河南钧窑.jpg" alt="钧瓷 · 窑变万彩" class="photo-jun"></div><div class="card-body"><h3>钧瓷烧制技艺</h3><p>“入窑一色，出窑万彩。”钧瓷以铜红釉和自然窑变闻名，每一件都是天人合一的孤品。</p><span class="card-tag">国家级非遗</span></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/河南少林寺.jpg" alt="少林 · 禅武合一" class="photo-shaolin"></div><div class="card-body"><h3>少林功夫</h3><p>发源于嵩山少林寺，以刚柔并济、以武修德为核心理念，是中国武术文化的重要象征。</p><span class="card-tag">国家级非遗</span></div></article>
-</div></div></section>
-<section class="section section-alt"><div class="container">
-  <div class="feature-row reveal"><div class="feature-text"><h2>龙门石窟 · 石刻艺术的千年长卷</h2><p>龙门石窟坐落于洛阳伊河两岸，开凿于北魏，历经东魏、西魏、北齐、隋、唐、宋等朝代连续大规模营造达400余年。现存窟龛2300余个、造像近11万尊，2000年被列入《世界遗产名录》。</p><p>卢舍那大佛面容丰腴、神态庄严，是唐代石刻艺术的巅峰之作。</p></div><div class="feature-media"><img src="images/河南龙门石窟.jpg" alt="龙门石窟卢舍那大佛" class="photo-longmen"><p class="photo-caption">龙门石窟卢舍那大佛</p></div></div>
-  <div class="feature-row reveal"><div class="feature-text"><h2>殷墟 · 甲骨文的故乡</h2><p>安阳殷墟是商代晚期都城遗址，甲骨文在此被发现，把中国有文字可考的历史向前推进了约一千年。</p><p>殷墟于2006年被列入《世界遗产名录》。</p></div><div class="feature-media"><img src="images/河南殷墟甲骨文.jpg" alt="殷墟 · 甲骨文的故乡" class="photo-yinxu"><p class="photo-caption">殷墟 · 甲骨文的故乡</p></div></div>
-</div></section>
-<section class="section" id="food"><div class="container"><div class="section-head reveal"><span class="head-kicker">CENTRAL PLAINS TASTE</span><h2>中原味道</h2><p>一碗烩面，一勺胡辣汤，一席洛阳水席</p></div><div class="card-grid">
-  <article class="card reveal"><div class="card-img"><img src="images/河南烩面.jpg" alt="郑州烩面" class="photo-huimian"></div><div class="card-body"><h3>郑州烩面</h3><p>以小山羊肉和羊骨熬制5小时以上的高汤为灵魂，荤、素、汤、菜、饭兼而有之。</p></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/河南胡辣汤.jpg" alt="逍遥胡辣汤" class="photo-hulatang"></div><div class="card-body"><h3>逍遥胡辣汤</h3><p>发源于周口西华县逍遥镇，制作技艺可追溯至宋代。</p></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/洛阳水席.jpg" alt="洛阳水席" class="photo-shuixi"></div><div class="card-body"><h3>洛阳水席</h3><p>洛阳水席制作技艺是国家级非遗，汤汤水水、一道一道依次上桌。</p></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/河南道口烧鸡.jpg" alt="道口烧鸡" class="photo-shaoji"></div><div class="card-body"><h3>河南道口烧鸡</h3><p>发源于安阳市滑县道口镇，制作技艺可追溯至清朝。</p></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/河南固始鹅块.jpg" alt="固始鹅块" class="photo-equai"></div><div class="card-body"><h3>固始鹅块</h3><p>发源于信阳市固始县，制作技艺可追溯至隋唐时期。</p></div></article>
-  <article class="card reveal"><div class="card-img"><img src="images/河南开封灌汤包.jpg" alt="开封灌汤包" class="photo-guantangbao"></div><div class="card-body"><h3>开封灌汤包</h3><p>发源于开封市，制作技艺可追溯至北宋时期。</p></div></article>
-</div></div></section>
-<section class="section" id="intro-video"><div class="container"><div class="section-head reveal"><span class="head-kicker">WEBSITE WALKTHROUGH</span><h2>网页讲解视频</h2><p>本网站设计思路与功能演示</p></div><div class="media-box reveal"><video src="audio/讲解视频.mp4" controls preload="metadata" playsinline></video></div></div></section>
-</main>
-<footer class="site-footer" id="contact"><div class="container"><div class="footer-grid"><div><h4>关于本站</h4><p>“豫见中原”是 Web 前端课程期末考核作品，以河南传统文化为主题。</p></div><div><h4>制作人员</h4><p>234*173*118*15*卢*仝</p><p>计算机科学与技术18</p></div><div><h4>联系方式</h4><p>邮箱：20*5171*66*87@qq.com</p><p>电话：138*389*26*39*2</p></div><div><h4>版权声明</h4><p>© 2026 豫见中原 · 河南传统文化网</p><p>本站仅用于课程学习与展示，非商业用途。</p></div></div><div class="footer-bottom">弘扬中华优秀传统文化 · 豫见中原 · 河南传统文化主题网站</div></div></footer>
-<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
-<script>
-(function () { var SEEN_KEY='yz-opening-seen-v1', root=document.documentElement, opening=document.getElementById('opening'), btn=document.getElementById('enterBtn'); if(!opening||!btn)return; var leaving=false; function readSeen(){try{return sessionStorage.getItem(SEEN_KEY)==='1'}catch(e){return false}} function markSeen(){try{sessionStorage.setItem(SEEN_KEY,'1')}catch(e){}} function lockScroll(on){document.body.style.overflow=on?'hidden':''} if(readSeen()){root.classList.add('is-seen');opening.classList.add('is-done');return} lockScroll(true); function finish(){opening.classList.add('is-done');lockScroll(false)} function enter(){if(leaving)return;leaving=true;markSeen;var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){finish();return}opening.classList.add('is-leaving');var done=false;function doneFn(){if(done)return;done=true;finish()}opening.addEventListener('animationend',function(e){if(e.target===opening&&e.animationName==='layerExit')doneFn()});setTimeout(doneFn,1200)} btn.addEventListener('click',enter);document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key==='NumpadEnter'){e.preventDefault();enter()}});window.addEventListener('wheel',function(e){if(e.deltaY>0)enter()},{passive:true});window.addEventListener('pageshow',function(e){if(e.persisted){leaving=false;opening.classList.remove('is-leaving');root.classList.add('is-seen');opening.classList.add('is-done');lockScroll(false)}}); })();
-(function(){var hero=document.getElementById('heroCarousel');if(!hero)return;var slides=hero.querySelectorAll('.hero-slide'),dotsWrap=document.getElementById('heroDots'),current=0,timer=null;slides.forEach(function(_,i){var btn=document.createElement('button');if(i===0)btn.classList.add('active');btn.addEventListener('click',function(){goTo(i)});dotsWrap.appendChild(btn)});var dots=dotsWrap.querySelectorAll('button');function goTo(index){slides[current].classList.remove('active');dots[current].classList.remove('active');current=(index+slides.length)%slides.length;slides[current].classList.add('active');dots[current].classList.add('active')}function next(){goTo(current+1)}function startAuto(){timer=setInterval(next,4500)}function stopAuto(){clearInterval(timer)}hero.addEventListener('mouseenter',stopAuto);hero.addEventListener('mouseleave',startAuto);hero.querySelector('.hero-side--prev').addEventListener('mouseenter',function(){goTo(current-1)});hero.querySelector('.hero-side--next').addEventListener('mouseenter',function(){goTo(current+1)});startAuto();})();
-(function(){var navLinks=Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));var sections=['guide','food','contact'].map(function(id){return document.getElementById(id)}).filter(Boolean);function setActive(hash){navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===hash)})}navLinks.forEach(function(a){a.addEventListener('click',function(){setActive(a.getAttribute('href'))})});if(!('IntersectionObserver' in window))return;var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)setActive('#'+entry.target.id)})},{rootMargin:'-40% 0px -55% 0px'});sections.forEach(function(s){observer.observe(s)});})();
-(function(){var items=document.querySelectorAll('.reveal');if(!items.length)return;var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in');entry.target.style.transitionDelay='0s';io.unobserve(entry.target)}})},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});items.forEach(function(el){var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;el.style.transitionDelay=(sib*0.08)+'s';io.observe(el)})})();
-(function(){var header=document.querySelector('.site-header');if(!header)return;function onScroll(){header.classList.toggle('scrolled',window.scrollY>10)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
-(function(){var btn=document.getElementById('backTop');if(!btn)return;function onScroll(){btn.classList.toggle('show',window.scrollY>400)}window.addEventListener('scroll',onScroll,{passive:true});btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});onScroll();})();
-(function(){var v=document.querySelector('.photo-video');if(!v)return;v.addEventListener('mouseenter',function(){v.play().catch(function(){})});v.addEventListener('mouseleave',function(){v.pause()})})();
-</script>
+
+    <!-- ==================== 开场层：独立页 opening.html，用 iframe 嵌入 ==================== -->
+    <iframe class="opening-frame" id="openingFrame" src="opening.html"
+            title="豫见中原 · 展览开场" aria-label="豫见中原 · 展览开场"
+            frameborder="0" scrolling="no"></iframe>
+
+    <!-- ==================== 顶部导航 ==================== -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="#top" class="logo"><span>豫</span> 豫见中原</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#top" class="active">首页</a></li>
+                    <li><a href="daolan.html">中原文化导览</a></li>
+                    <li><a href="meishi.html">中原美食</a></li>
+                    <li><a href="gonglue.html">中原旅游攻略</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 首页轮播 ==================== -->
+    <section class="hero" id="heroCarousel">
+        <div class="hero-slide active">
+            <div class="hero-content">
+                <span class="kicker">天地之中 · 华夏之源</span>
+                <h1>豫见中原</h1>
+                <p>黄河厚土，孕育千年文明；青铜钧釉，凝练中原气韵。</p>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <div class="hero-content">
+                <span class="kicker">非遗薪火 · 匠心传承</span>
+                <h1>豫剧与少林</h1>
+                <p>一台梆子腔唱尽人间悲欢，一套少林拳守住禅武初心。</p>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <div class="hero-content">
+                <span class="kicker">石窟巍峨 · 甲骨千年</span>
+                <h1>古建遗珍</h1>
+                <p>龙门造像凝望伊水，殷墟甲骨刻录文明的初声。</p>
+            </div>
+        </div>
+        <button class="hero-side hero-side--prev" type="button" data-arrow="‹" aria-label="上一张"></button>
+        <button class="hero-side hero-side--next" type="button" data-arrow="›" aria-label="下一张"></button>
+        <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- ==================== 首页内容 ==================== -->
+    <main>
+        <!-- 文化导览卡片 -->
+        <section class="section" id="guide">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="head-kicker">CULTURAL HERITAGE</span>
+                    <h2>中原文化</h2>
+                    <p>从戏曲武艺到窑火丹青，从石窟古刹到人间烟火</p>
+                </div>
+                <div class="card-grid">
+                    <div class="video-alone reveal">
+                        <video class="photo-video" src="audio/河南宣传片.mp4" controls muted loop preload="metadata" playsinline></video>
+                    </div>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南豫剧.jpg" alt="豫剧 · 梆子声腔" class="photo-yuju">
+                        </div>
+                        <div class="card-body">
+                            <h3>豫剧</h3>
+                            <p>中国第一大地方剧种，以铿锵大气、抑扬有度著称。一曲《花木兰》，唱出中原儿女的家国情怀。</p>
+                            <span class="card-tag">国家级非遗</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南钧窑.jpg" alt="钧瓷 · 窑变万彩" class="photo-jun">
+                        </div>
+                        <div class="card-body">
+                            <h3>钧瓷烧制技艺</h3>
+                            <p>“入窑一色，出窑万彩。”钧瓷以铜红釉和自然窑变闻名，每一件都是天人合一的孤品。</p>
+                            <span class="card-tag">国家级非遗</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南少林寺.jpg" alt="少林 · 禅武合一" class="photo-shaolin">
+                        </div>
+                        <div class="card-body">
+                            <h3>少林功夫</h3>
+                            <p>发源于嵩山少林寺，以刚柔并济、以武修德为核心理念，是中国武术文化的重要象征。</p>
+                            <span class="card-tag">国家级非遗</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 图文交替：龙门石窟 -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="feature-row reveal">
+                    <div class="feature-text">
+                        <h2>龙门石窟 · 石刻艺术的千年长卷</h2>
+                        <p>龙门石窟坐落于洛阳伊河两岸，开凿于北魏，历经东魏、西魏、北齐、隋、唐、宋等朝代连续大规模营造达400余年。现存窟龛2300余个、造像近11万尊，2000年被列入《世界遗产名录》。</p>
+                        <p>卢舍那大佛面容丰腴、神态庄严，是唐代石刻艺术的巅峰之作。每一次驻足凝望，都是与千年前工匠的一次跨时空对话。</p>
+                    </div>
+                    <div class="feature-media">
+                        <img src="images/河南龙门石窟.jpg"
+                             alt="龙门石窟卢舍那大佛" class="photo-longmen">
+                        <p class="photo-caption">龙门石窟卢舍那大佛</p>
+                    </div>
+                </div>
+
+                <div class="feature-row reveal">
+                    <div class="feature-text">
+                        <h2>殷墟 · 甲骨文的故乡</h2>
+                        <p>安阳殷墟是商代晚期都城遗址，甲骨文在此被发现，把中国有文字可考的历史向前推进了约一千年。一片片卜骨上契刻的古老文字，是中华文明起源最直接的见证。</p>
+                        <p>殷墟于2006年被列入《世界遗产名录》。今天的殷墟博物馆新馆，让三千年前的都城气象重新呈现在世人面前。</p>
+                    </div>
+                    <div class="feature-media">
+                        <img src="images/河南殷墟甲骨文.jpg"
+                             alt="殷墟 · 甲骨文的故乡" class="photo-yinxu">
+                        <p class="photo-caption">殷墟 · 甲骨文的故乡</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 中原味道速览 -->
+        <section class="section" id="food">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="head-kicker">CENTRAL PLAINS TASTE</span>
+                    <h2>中原味道</h2>
+                    <p>一碗烩面，一勺胡辣汤，一席洛阳水席</p>
+                </div>
+                <div class="card-grid">
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南烩面.jpg" alt="郑州烩面" class="photo-huimian">
+                        </div>
+                        <div class="card-body">
+                            <h3>郑州烩面</h3>
+                            <p>以小山羊肉和羊骨熬制5小时以上的高汤为灵魂，荤、素、汤、菜、饭兼而有之，是河南最具代表性的面食之一。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南胡辣汤.jpg" alt="逍遥胡辣汤" class="photo-hulatang">
+                        </div>
+                        <div class="card-body">
+                            <h3>逍遥胡辣汤</h3>
+                            <p>发源于周口西华县逍遥镇，制作技艺可追溯至宋代，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/洛阳水席.jpg" alt="洛阳水席" class="photo-shuixi">
+                        </div>
+                        <div class="card-body">
+                            <h3>洛阳水席</h3>
+                            <p>洛阳水席制作技艺是国家级非遗，汤汤水水、一道一道依次上桌，酸辣之中见古都气度，是中原宴席文化的活态传承。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南道口烧鸡.jpg" alt="道口烧鸡" class="photo-shaoji">
+                        </div>
+                        <div class="card-body">
+                            <h3>河南道口烧鸡</h3>
+                            <p>发源于安阳市滑县道口镇，制作技艺可追溯至清朝，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南固始鹅块.jpg" alt="固始鹅块" class="photo-equai">
+                        </div>
+                        <div class="card-body">
+                            <h3>固始鹅块</h3>
+                            <p>发源于信阳市固始县，制作技艺可追溯至隋唐时期，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="images/河南开封灌汤包.jpg" alt="开封灌汤包" class="photo-guantangbao">
+                        </div>
+                        <div class="card-body">
+                            <h3>开封灌汤包</h3>
+                            <p>发源于开封市，制作技艺可追溯至北宋时期，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- 网页讲解视频 -->
+        <section class="section" id="intro-video">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="head-kicker">WEBSITE WALKTHROUGH</span>
+                    <h2>网页讲解视频</h2>
+                    <p>本网站设计思路与功能演示</p>
+                </div>
+                <div class="media-box reveal">
+                    <video src="audio/讲解视频.mp4" controls preload="metadata" playsinline></video>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>关于本站</h4>
+                    <p>“豫见中原”是 Web 前端课程期末考核作品，以河南传统文化为主题，展示非遗技艺、古建遗珍与中原味道。</p>
+                </div>
+                <div>
+                    <h4>制作人员</h4>
+                    <p>234*173*118*15*卢*仝</p>
+                    <p>计算机科学与技术18</p>
+                </div>
+                <div>
+                    <h4>联系方式</h4>
+                    <p>邮箱：20*5171*66*87@qq.com</p>
+                    <p>电话：138*389*26*39*2</p>
+                </div>
+                <div>
+                    <h4>版权声明</h4>
+                    <p>© 2026 豫见中原 · 河南传统文化网</p>
+                    <p>本站仅用于课程学习与展示，非商业用途。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                弘扬中华优秀传统文化 · 豫见中原 · 河南传统文化主题网站
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部 -->
+    <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        /* ---------- 开场层控制：内容在 opening.html，这里只负责嵌入与收起 ---------- */
+        (function () {
+          'use strict';
+          var SEEN_KEY = 'yz-opening-seen-v1';
+          var root = document.documentElement;
+          var frame = document.getElementById('openingFrame');
+          if (!frame) return;
+
+          function readSeen() {
+            try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+          }
+          function lockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+
+          /* 彻底收起开场遮罩 */
+          function hideFrame() {
+            root.classList.remove('is-leaving');
+            root.classList.add('is-seen');
+            lockScroll(false);
+            frame.style.display = 'none';
+          }
+
+          /* 播放退场过渡，再收起 */
+          function startLeave() {
+            lockScroll(false);
+            root.classList.add('is-leaving');
+            frame.style.opacity = '0';
+            setTimeout(hideFrame, 320);
+          }
+
+          /* 同一标签页已看过 → 直接进首页 */
+          if (readSeen()) { hideFrame(); return; }
+
+          lockScroll(true);
+
+          /* 接收 opening.html 的 postMessage */
+          window.addEventListener('message', function (e) {
+            var msg = e.data || {};
+            if (typeof msg !== 'object') return;
+            if (msg.type === 'yz-opening:enter') startLeave();
+            if (msg.type === 'yz-opening:done') hideFrame();
+          });
+
+          /* 兜底：iframe 加载异常时不把首页锁死 */
+          frame.addEventListener('error', hideFrame);
+          setTimeout(function () {
+            var loaded = false;
+            try {
+              loaded = !!frame.contentWindow.document.querySelector('.opening');
+            } catch (err) {
+              loaded = true;
+            }
+            if (!loaded) hideFrame();
+          }, 4000);
+
+          window.addEventListener('pageshow', function (e) {
+            if (e.persisted) hideFrame();
+          });
+        })();
+
+        /* ---------- 首页轮播 ---------- */
+        (function () {
+            const hero = document.getElementById('heroCarousel');
+            if (!hero) return;
+            const slides = hero.querySelectorAll('.hero-slide');
+            const dotsWrap = document.getElementById('heroDots');
+            let current = 0;
+            let timer = null;
+
+            slides.forEach((_, i) => {
+                const btn = document.createElement('button');
+                if (i === 0) btn.classList.add('active');
+                btn.addEventListener('click', () => goTo(i));
+                dotsWrap.appendChild(btn);
+            });
+
+            const dots = dotsWrap.querySelectorAll('button');
+
+            function goTo(index) {
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (index + slides.length) % slides.length;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+
+            function next() {
+                goTo(current + 1);
+            }
+
+            function startAuto() {
+                timer = setInterval(next, 4500);
+            }
+
+            function stopAuto() {
+                clearInterval(timer);
+            }
+
+            hero.addEventListener('mouseenter', stopAuto);
+            hero.addEventListener('mouseleave', startAuto);
+
+            /* 鼠标悬停左右两侧热区：切换上一张 / 下一张 */
+            const prevBtn = hero.querySelector('.hero-side--prev');
+            const nextBtn = hero.querySelector('.hero-side--next');
+            prevBtn.addEventListener('mouseenter', () => goTo(current - 1));
+            nextBtn.addEventListener('mouseenter', () => goTo(current + 1));
+
+            startAuto();
+
+            window.heroGoTo = goTo;
+        })();
+
+        /* ---------- 顶部导航锚点高亮 ---------- */
+        (function () {
+            const navLinks = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
+            const sections = ['guide', 'food', 'contact']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            function setActive(hash) {
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
+            }
+
+            navLinks.forEach(a => {
+                a.addEventListener('click', () => setActive(a.getAttribute('href')));
+            });
+
+            if (!('IntersectionObserver' in window)) return;
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) setActive('#' + entry.target.id);
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            sections.forEach(s => observer.observe(s));
+        })();
+
+        /* ---------- 滚动入场渐显 ---------- */
+        (function () {
+            const items = document.querySelectorAll('.reveal');
+            if (!items.length) return;
+
+            const reduce = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce || !('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('in'));
+                return;
+            }
+
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        entry.target.style.transitionDelay = '0s';
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            items.forEach(el => {
+                const sib = el.parentElement
+                    ? Array.prototype.indexOf.call(el.parentElement.children, el)
+                    : 0;
+                el.style.transitionDelay = (sib * 0.08) + 's';
+                io.observe(el);
+            });
+        })();
+
+        /* ---------- 导航滚动加深 ---------- */
+        (function () {
+            var header = document.querySelector('.site-header');
+            if (!header) return;
+            function onScroll() {
+                header.classList.toggle('scrolled', window.scrollY > 10);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+
+        /* ---------- 返回顶部 ---------- */
+        (function () {
+            var btn = document.getElementById('backTop');
+            if (!btn) return;
+            function onScroll() {
+                btn.classList.toggle('show', window.scrollY > 400);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            btn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            onScroll();
+        })();
+
+        /* ---------- 视频：悬停播放，移开暂停 ---------- */
+        (function () {
+            var v = document.querySelector('.photo-video');
+            if (!v) return;
+            v.addEventListener('mouseenter', function () {
+                v.play().catch(function () {});
+            });
+            v.addEventListener('mouseleave', function () {
+                v.pause();
+            });
+        })();
+    </script>
+
 </body>
 </html>
