@@ -1,0 +1,597 @@
+
+  :root {
+    --ink: #1c1a17;
+    --ink-soft: #4a433b;
+    --paper: #f5f0e6;
+    --paper-deep: #ebe3d4;
+    --earth: #8b5e3c;
+    --earth-light: #c49a6c;
+    --bronze: #5c4a2e;
+    --cinnabar: #a63d2f;
+    --jade: #3d6b5c;
+    --rule: rgba(28, 26, 23, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 纹理底纹 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 页眉 ============ */
+  header {
+    padding: 52px 0 32px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    color: var(--earth);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  h1 .accent {
+    color: var(--cinnabar);
+  }
+
+  .subtitle {
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 720px;
+    line-height: 1.85;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  .header-meta span::before {
+    content: "—";
+    margin-right: 8px;
+    color: var(--earth-light);
+  }
+
+  /* ============ 导航 ============ */
+  nav {
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+    background: rgba(245, 240, 230, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    padding: 15px 14px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: "PingFang SC", sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  nav a:hover {
+    color: var(--cinnabar);
+    border-bottom-color: var(--cinnabar);
+  }
+
+  /* ============ 通用区块 ============ */
+  section {
+    padding: 68px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .section-num {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--earth-light);
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .section-lead {
+    color: var(--ink-soft);
+    max-width: 760px;
+    margin-bottom: 38px;
+    font-size: 1.02rem;
+    line-height: 1.9;
+  }
+
+  /* ============ 文明探源 ============ */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 2px solid var(--bronze);
+    margin-top: 8px;
+  }
+
+  .timeline-item {
+    padding: 26px 20px 22px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .timeline-item:last-child { border-right: none; }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 20px;
+    width: 10px;
+    height: 10px;
+    background: var(--cinnabar);
+    border-radius: 50%;
+  }
+
+  .t-era {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--earth);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .t-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .t-desc {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  .t-site {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  /* ============ 世遗 ============ */
+  .heritage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .heritage-card {
+    background: var(--paper);
+    padding: 30px 28px;
+    transition: background 0.3s;
+  }
+
+  .heritage-card:hover {
+    background: var(--paper-deep);
+  }
+
+  .h-tag {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--cinnabar);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .h-name {
+    font-size: 1.22rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .h-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .h-meta {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  /* ============ 四大古都 ============ */
+  .capitals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .capital {
+    border-top: 3px solid var(--earth);
+    padding-top: 22px;
+  }
+
+  .capital:nth-child(1) { border-top-color: var(--bronze); }
+  .capital:nth-child(2) { border-top-color: var(--cinnabar); }
+  .capital:nth-child(3) { border-top-color: var(--jade); }
+  .capital:nth-child(4) { border-top-color: var(--earth-light); }
+
+  .cap-city {
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .cap-key {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    color: var(--earth);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .cap-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .cap-list {
+    list-style: none;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  .cap-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .cap-list li:last-child { border-bottom: none; }
+
+  /* ============ 线路 ============ */
+  .routes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .route {
+    background: var(--paper-deep);
+    padding: 28px 28px 24px;
+    border-left: 4px solid var(--cinnabar);
+  }
+
+  .route:nth-child(2) { border-left-color: var(--jade); }
+  .route:nth-child(3) { border-left-color: var(--bronze); }
+  .route:nth-child(4) { border-left-color: var(--earth-light); }
+
+  .r-name {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .r-sub {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.76rem;
+    color: var(--earth);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  .r-stops {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .r-stops strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .r-note {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ============ 非遗与美食 ============ */
+  .culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .culture-block {
+    border: 1px solid var(--rule);
+    padding: 26px 24px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .c-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .c-items {
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+
+  .c-items li {
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .c-items li:last-child { border-bottom: none; }
+
+  .c-items strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .c-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ============ 实用 ============ */
+  .practical {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .p-card {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 24px;
+  }
+
+  .p-title {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--earth);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .p-body {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .p-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ============ 页脚 ============ */
+  footer {
+    padding: 40px 0 56px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-family: "PingFang SC", sans-serif;
+    line-height: 1.8;
+  }
+
+  footer .rule {
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 26px;
+  }
+
+  /* ============ 响应式 ============ */
+  @media (max-width: 960px) {
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+    .timeline-item:nth-child(2n) { border-right: none; }
+    .timeline-item { border-bottom: 1px solid var(--rule); }
+    .capitals { grid-template-columns: repeat(2, 1fr); }
+    .culture-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 0 18px; }
+    .nav-inner { padding: 0 18px; }
+    header { padding: 36px 0 24px; }
+    section { padding: 48px 0; }
+    .timeline { grid-template-columns: 1fr; }
+    .timeline-item { border-right: none; }
+    .heritage-grid { grid-template-columns: 1fr; }
+    .capitals { grid-template-columns: 1fr; }
+    .routes { grid-template-columns: 1fr; }
+    .practical { grid-template-columns: 1fr; }
+  }
+  /* ============ 全站顶部导航 ============ */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    background: rgba(24, 38, 36, 0.93);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+  }
+
+  .sn-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .sn-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #D9BE8C;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .sn-logo span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #B22222;
+    color: #FFF6EE;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    transform: rotate(-4deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .sn-menu {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sn-link {
+    position: relative;
+    display: inline-block;
+    color: rgba(245, 240, 230, 0.82);
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 1.2px;
+    transition: color 0.3s;
+  }
+
+  .sn-link::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    height: 1px;
+    background: #C9A96E;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .sn-link:hover,
+  .sn-link.active {
+    color: #D9BE8C;
+  }
+
+  .sn-link:hover::after,
+  .sn-link.active::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 768px) {
+    .sn-inner {
+      flex-direction: column;
+      height: auto;
+      padding: 10px 14px;
+      gap: 6px;
+    }
+    .sn-menu { flex-wrap: wrap; justify-content: center; gap: 2px; }
+    .sn-link { padding: 6px 10px; font-size: 0.82rem; }
+    nav { position: static; }
+  }
+

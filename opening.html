@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0E1E20" />
+<title>豫见中原 · 开场</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="css/opening.css">
+</head>
+<body>
+
+  <!-- ===================== 开场层 ===================== -->
+  <section class="opening" id="opening" aria-label="豫见中原 · 展览开场">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="light-sweep" aria-hidden="true"></div>
+
+    <main class="stage">
+      <p class="subtitle">天地之中 · 华夏之源</p>
+
+      <div class="title-wrap">
+        <h1 class="title"><span>豫</span><span>见</span><span>中</span><span>原</span></h1>
+        <span class="seal" aria-hidden="true">豫</span>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="btn-wrap">
+        <button class="btn" id="enterBtn" type="button">开始展览</button>
+      </div>
+    </main>
+
+    <p class="credit">2026 · Web 前端期末作业</p>
+  </section>
+
+<script>
+/* =========================================================
+   开场页逻辑（IIFE，不污染全局）
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ========== 可修改常量 ========== */
+  var HOME_URL  = 'index.html';              // ← 跳转目标，改这里
+  var SEEN_KEY  = 'yz-opening-seen-v1';      // sessionStorage 键名
+
+  var root    = document.documentElement;
+  var opening = document.getElementById('opening');
+  var btn     = document.getElementById('enterBtn');
+
+  var leaving = false;   // 防止重复触发
+
+  /* ---------- sessionStorage：是否已看过 ---------- */
+  function readSeen() {
+    try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markSeen() {
+    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* 隐私模式下忽略 */ }
+  }
+
+  // 已看过 → 直接呈现最终画面（CSS 里 html.is-seen 关闭所有入场动画）
+  if (readSeen()) root.classList.add('is-seen');
+
+  /* ---------- 跳转 ---------- */
+  function goHome() {
+    window.location.href = HOME_URL;
+  }
+
+  /* ---------- 进入首页 ---------- */
+  function enter() {
+    if (leaving) return;
+    leaving = true;
+    markSeen();
+
+    var reduce = window.matchMedia &&
+                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 减少动态：不做退场，直接跳转
+    if (reduce) { goHome(); return; }
+
+    opening.classList.add('is-leaving');
+
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      goHome();
+    }
+
+    // 退场动画结束即跳转
+    opening.addEventListener('animationend', function (e) {
+      if (e.target === opening && e.animationName === 'layerExit') finish();
+    });
+
+    // 兜底：万一动画事件未触发（标签页切后台等），1.2s 后强制跳转
+    setTimeout(finish, 1200);
+  }
+
+  /* ---------- 交互绑定 ---------- */
+  btn.addEventListener('click', enter);
+
+  // Enter 键等同于点击按钮
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === 'NumpadEnter') {
+      e.preventDefault();
+      enter();
+    }
+  });
+
+  // 鼠标滚轮向下 → 进入
+  window.addEventListener('wheel', function (e) {
+    if (e.deltaY > 0) enter();
+  }, { passive: true });
+
+  /* ---------- 从 bfcache 返回时恢复可视状态 ---------- */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      leaving = false;
+      opening.classList.remove('is-leaving');
+      root.classList.add('is-seen');
+    }
+  });
+})();
+</script>
+</body>
+</html>
