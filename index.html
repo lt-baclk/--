@@ -9,6 +9,30 @@
 </head>
 <body id="top">
 
+    <!-- ==================== 开场层（原 opening.html） ==================== -->
+    <section class="opening" id="opening" aria-label="豫见中原 · 展览开场">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="light-sweep" aria-hidden="true"></div>
+
+      <main class="stage">
+        <p class="subtitle">天地之中 · 华夏之源</p>
+
+        <div class="title-wrap">
+          <h1 class="title"><span>豫</span><span>见</span><span>中</span><span>原</span></h1>
+          <span class="seal" aria-hidden="true">豫</span>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="btn-wrap">
+          <button class="btn" id="enterBtn" type="button">开始展览</button>
+        </div>
+      </main>
+
+      <p class="credit">2026 · Web 前端期末作业</p>
+    </section>
+
     <!-- ==================== 顶部导航 ==================== -->
     <header class="site-header">
         <div class="container nav-wrap">
@@ -247,6 +271,84 @@
 
     <!-- ==================== JavaScript ==================== -->
     <script>
+        /* ---------- 开场层进入（原 opening.html） ---------- */
+        (function () {
+          'use strict';
+          var SEEN_KEY = 'yz-opening-seen-v1';
+          var root = document.documentElement;
+          var opening = document.getElementById('opening');
+          var btn = document.getElementById('enterBtn');
+          if (!opening || !btn) return;
+          var leaving = false;
+
+          function readSeen() {
+            try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+          }
+          function markSeen() {
+            try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* 忽略隐私模式 */ }
+          }
+          function lockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+
+          // 已看过 → 直接隐藏开场层，展示首页
+          if (readSeen()) {
+            root.classList.add('is-seen');
+            opening.classList.add('is-done');
+            return;
+          }
+
+          lockScroll(true);
+
+          function finish() {
+            opening.classList.add('is-done');
+            lockScroll(false);
+          }
+
+          function enter() {
+            if (leaving) return;
+            leaving = true;
+            markSeen();
+
+            var reduce = window.matchMedia &&
+                         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) { finish(); return; }
+
+            opening.classList.add('is-leaving');
+
+            var done = false;
+            function doneFn() {
+              if (done) return;
+              done = true;
+              finish();
+            }
+
+            opening.addEventListener('animationend', function (e) {
+              if (e.target === opening && e.animationName === 'layerExit') doneFn();
+            });
+            setTimeout(doneFn, 1200);
+          }
+
+          btn.addEventListener('click', enter);
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === 'NumpadEnter') {
+              e.preventDefault();
+              enter();
+            }
+          });
+          window.addEventListener('wheel', function (e) {
+            if (e.deltaY > 0) enter();
+          }, { passive: true });
+
+          window.addEventListener('pageshow', function (e) {
+            if (e.persisted) {
+              leaving = false;
+              opening.classList.remove('is-leaving');
+              root.classList.add('is-seen');
+              opening.classList.add('is-done');
+              lockScroll(false);
+            }
+          });
+        })();
+
         /* ---------- 首页轮播 ---------- */
         (function () {
             const hero = document.getElementById('heroCarousel');
